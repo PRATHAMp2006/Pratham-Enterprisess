@@ -10,12 +10,12 @@ export const api = axios.create({
 });
 
 // Request interceptor to add the auth token to headers
-api.interceptors.request.use((config) => {
+api.interceptors.request.use((config: any) => {
   const token = localStorage.getItem('token');
   if (token && config.headers) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
-}, (error) => {
+}, (error: any) => {
   return Promise.reject(error);
 });

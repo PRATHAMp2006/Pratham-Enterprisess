@@ -1,17 +1,22 @@
 {
-  "name": "pratham-enterprises-monorepo",
-  "version": "1.0.0",
+  "name": "pratham-enterprises-system",
+  "version": "2.0.0",
   "private": true,
+  "description": "Pratham Enterprises - Water Purifier & Softener Service Management System (React + Vite + Supabase)",
   "workspaces": [
     "frontend",
     "backend"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
-    "build": "npm run build --workspaces",
-    "start": "npm run start --workspaces"
-  },
-  "devDependencies": {
-    "concurrently": "^9.2.1"
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "preview": "npm run preview -w frontend",
+    "lint": "npm run lint -w frontend",
+    "test": "node --test tests/*.test.js",
+    "migrate:data": "node scripts/migrate-sqlite-to-supabase.js",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:db:reset": "supabase db reset",
+    "supabase:functions:serve": "supabase functions serve"
   }
 }
